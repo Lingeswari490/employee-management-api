@@ -1,0 +1,9 @@
+$kind: http-request
+name: http://localhost:8080/api/employees
+url: http://localhost:8080/api/employees
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{auth_secret_125e}}"
+order: 3000

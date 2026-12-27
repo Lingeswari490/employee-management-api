@@ -1,0 +1,33 @@
+$kind: collection
+description: |-
+  StartFragment
+
+  ```
+  Employee Management API - JWT Authentication
+  This collection contains API requests for testing the Spring Boot application secured with Spring Security 6 and JWT authentication.
+  AUTHENTICATION
+  - User Registration
+  - User Login
+  - JWT Token Generation
+  EMPLOYEE MANAGEMENT
+  - Get All Employees
+  - Get Employee by ID
+  - Create Employee
+  - Update Employee
+  - Delete Employee
+  SECURITY TESTING
+  - Access with a valid JWT token
+  - Access without a token
+  - Access with an invalid token
+  Base URL: http://localhost:8080
+
+   ```
+
+  EndFragment
+variables:
+  - key: json_web_token_06vk
+    secret: true
+    disabled: false
+  - key: auth_secret_125e
+    secret: true
+    disabled: false

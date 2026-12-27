@@ -1,0 +1,9 @@
+$kind: http-request
+description: ""
+url: http://localhost:8080/api/employees/4
+method: DELETE
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_06vk}}"
+order: 7000
