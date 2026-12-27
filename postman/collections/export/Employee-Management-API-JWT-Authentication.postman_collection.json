@@ -1,0 +1,89 @@
+﻿{
+  "info": {
+    "name": "Employee Management API - JWT Authentication",
+    "description": "Spring Boot Employee Management API with Spring Security 6 and JWT authentication.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "User Login",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"username\":\"testuser\",\"password\":\"Test@12345\"}"},
+            "url": "http://localhost:8080/api/auth/login"
+          }
+        },
+        {
+          "name": "User Registration",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"username\":\"newuser\",\"email\":\"newuser@gmail.com\",\"password\":\"NewUser@123\"}"},
+            "url": "http://localhost:8080/api/auth/register"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Employee Management",
+      "item": [
+        {
+          "name": "Get All Employees",
+          "request": {"method": "GET", "header": [], "url": "http://localhost:8080/api/employees", "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{jwt_token}}", "type": "string"}]}}
+        },
+        {
+          "name": "Get Employee by ID",
+          "request": {"method": "GET", "header": [], "url": "http://localhost:8080/api/employees/3", "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{jwt_token}}", "type": "string"}]}}
+        },
+        {
+          "name": "Create Employee",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"name\":\"Priya Sharma\",\"email\":\"priya@example.com\",\"designation\":\"Java Developer\",\"salary\":40000}"},
+            "url": "http://localhost:8080/api/employees",
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{jwt_token}}", "type": "string"}]}
+          }
+        },
+        {
+          "name": "Update Employee",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"name\":\"Rahul Kumar\",\"email\":\"rahul@example.com\",\"designation\":\"Senior Software Developer\",\"salary\":45000}"},
+            "url": "http://localhost:8080/api/employees/4",
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{jwt_token}}", "type": "string"}]}
+          }
+        },
+        {
+          "name": "Delete Employee",
+          "request": {"method": "DELETE", "header": [], "url": "http://localhost:8080/api/employees/4", "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{jwt_token}}", "type": "string"}]}}
+        }
+      ]
+    },
+    {
+      "name": "Security Testing",
+      "item": [
+        {
+          "name": "Test Without Token",
+          "request": {"method": "GET", "header": [], "url": "http://localhost:8080/api/employees", "auth": {"type": "noauth"}}
+        },
+        {
+          "name": "Test With Invalid Token",
+          "request": {"method": "GET", "header": [], "url": "http://localhost:8080/api/employees", "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "invalidtoken123", "type": "string"}]}}
+        },
+        {
+          "name": "Test With Valid Token",
+          "request": {"method": "GET", "header": [], "url": "http://localhost:8080/api/employees", "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{jwt_token}}", "type": "string"}]}}
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {"key": "jwt_token", "value": "", "type": "string"}
+  ]
+}
